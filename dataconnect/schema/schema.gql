@@ -1,0 +1,36 @@
+type User @table {
+  id: UUID! @id
+  displayName: String!
+  email: String!
+  createdAt: Timestamp!
+  bio: String
+  profilePictureUrl: String
+  githubUsername: String
+  linkedinUrl: String
+  websiteUrl: String
+  twitterUrl: String
+}
+
+type Project @table {
+  id: UUID! @id
+  userId: UUID!
+  title: String!
+  createdAt: Timestamp!
+  description: String
+  githubRepoUrl: String
+  liveDemoUrl: String
+  imageUrl: String
+  category: String
+  isFeatured: Boolean
+}
+
+type Tag @table {
+  id: UUID! @id
+  name: String!
+  description: String
+}
+
+type ProjectTag @table(key: ["projectId", "tagId"]) {
+  projectId: UUID!
+  tagId: UUID!
+}
