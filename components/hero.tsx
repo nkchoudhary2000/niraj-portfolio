@@ -20,8 +20,8 @@ export function Hero({ settings }: HeroProps) {
         {settings.heroSubtitle}
       </p>
       <p className="mt-6 max-w-2xl text-lg text-slate-600 dark:text-slate-300">
-        I build fast, reliable Python backends and data-driven web apps powered by
-        Firebase, FastAPI, and modern cloud tooling.
+        I build fast, reliable Python backends and data-driven web apps powered
+        by Firebase, FastAPI, and modern cloud tooling.
       </p>
       <div className="mt-8 flex flex-wrap gap-4">
         <Button asChild size="lg">

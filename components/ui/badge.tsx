@@ -15,7 +15,7 @@ const badgeVariants = cva(
     defaultVariants: {
       variant: "default",
     },
-  }
+  },
 );
 
 export function Badge({
@@ -23,5 +23,7 @@ export function Badge({
   variant,
   ...props
 }: React.HTMLAttributes<HTMLDivElement> & { variant?: "default" | "outline" }) {
-  return <div className={cn(badgeVariants({ variant }), className)} {...props} />;
+  return (
+    <div className={cn(badgeVariants({ variant }), className)} {...props} />
+  );
 }

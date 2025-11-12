@@ -1,9 +1,13 @@
 mutation CreateTag($name: String!, $description: String) @auth(level: USER) {
-  tag_insert(data: {name: $name, description: $description})
+  tag_insert(data: { name: $name, description: $description })
 }
 
-query GetFeaturedProjects @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
-  projects(where: {isFeatured: {eq: true}}) {
+query GetFeaturedProjects
+@auth(
+  level: PUBLIC
+  insecureReason: "This operation is safe to expose to the public"
+) {
+  projects(where: { isFeatured: { eq: true } }) {
     id
     title
     description
@@ -15,22 +19,32 @@ query GetFeaturedProjects @auth(level: PUBLIC, insecureReason: "This operation i
   }
 }
 
-mutation CreateProject($title: String!, $description: String, $imageUrl: String, $liveDemoUrl: String, $githubRepoUrl: String, $category: String, $tagIds: [UUID!]) @auth(level: USER) {
-  project_insert(data: {
-    title: $title,
-    description: $description,
-    imageUrl: $imageUrl,
-    liveDemoUrl: $liveDemoUrl,
-    githubRepoUrl: $githubRepoUrl,
-    category: $category,
-    userId_expr: "auth.uid"
-  }) {
+mutation CreateProject(
+  $title: String!
+  $description: String
+  $imageUrl: String
+  $liveDemoUrl: String
+  $githubRepoUrl: String
+  $category: String
+  $tagIds: [UUID!]
+) @auth(level: USER) {
+  project_insert(
+    data: {
+      title: $title
+      description: $description
+      imageUrl: $imageUrl
+      liveDemoUrl: $liveDemoUrl
+      githubRepoUrl: $githubRepoUrl
+      category: $category
+      userId_expr: "auth.uid"
+    }
+  ) {
     id
   }
 }
 
 query GetMyProjects @auth(level: USER) {
-  projects(where: {userId: {eq_expr: "auth.uid"}}) {
+  projects(where: { userId: { eq_expr: "auth.uid" } }) {
     id
     title
     description

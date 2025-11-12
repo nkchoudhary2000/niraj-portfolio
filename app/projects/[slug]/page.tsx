@@ -90,7 +90,10 @@ export default async function ProjectPage({ params }: Props) {
 
       <div className="grid gap-6 md:grid-cols-2">
         {(project.images ?? []).map((image) => (
-          <div key={image} className="relative h-72 overflow-hidden rounded-2xl bg-slate-100">
+          <div
+            key={image}
+            className="relative h-72 overflow-hidden rounded-2xl bg-slate-100"
+          >
             <Image
               src={image}
               alt={project.title}
@@ -107,19 +110,25 @@ export default async function ProjectPage({ params }: Props) {
           {project.metrics.users && (
             <div>
               <p className="text-sm text-slate-500">Monthly users</p>
-              <p className="text-2xl font-semibold">{project.metrics.users.toLocaleString()}</p>
+              <p className="text-2xl font-semibold">
+                {project.metrics.users.toLocaleString()}
+              </p>
             </div>
           )}
           {project.metrics.stars && (
             <div>
               <p className="text-sm text-slate-500">GitHub stars</p>
-              <p className="text-2xl font-semibold">{project.metrics.stars.toLocaleString()}</p>
+              <p className="text-2xl font-semibold">
+                {project.metrics.stars.toLocaleString()}
+              </p>
             </div>
           )}
           {project.metrics.latencyMs && (
             <div>
               <p className="text-sm text-slate-500">P95 latency</p>
-              <p className="text-2xl font-semibold">{project.metrics.latencyMs}ms</p>
+              <p className="text-2xl font-semibold">
+                {project.metrics.latencyMs}ms
+              </p>
             </div>
           )}
         </div>

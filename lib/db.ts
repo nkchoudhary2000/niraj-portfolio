@@ -22,7 +22,9 @@ const fallbackProjects: Project[] = [
     tech: ["Python", "FastAPI", "PostgreSQL", "Docker", "JWT"],
     tags: ["api", "template"],
     year: 2024,
-    images: ["https://images.unsplash.com/photo-1504805572947-34fad45aed93?auto=format&fit=crop&w=1400&q=80"],
+    images: [
+      "https://images.unsplash.com/photo-1504805572947-34fad45aed93?auto=format&fit=crop&w=1400&q=80",
+    ],
     repoUrl: "https://github.com/example/fastapi-starter",
     featured: true,
     metrics: { users: 4200, stars: 2100 },
@@ -40,7 +42,9 @@ const fallbackProjects: Project[] = [
     tech: ["Python", "Streamlit", "OpenCV", "Firebase"],
     tags: ["ml", "webapp"],
     year: 2023,
-    images: ["https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80"],
+    images: [
+      "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80",
+    ],
     liveUrl: "https://image-insight.example.com",
     demoType: "external",
     createdAt: { seconds: Date.now() / 1000, nanoseconds: 0 },
@@ -56,7 +60,9 @@ const fallbackProjects: Project[] = [
     tech: ["Python", "Django", "Redis", "Celery", "Next.js"],
     tags: ["saas", "dashboard"],
     year: 2022,
-    images: ["https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1400&q=80"],
+    images: [
+      "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1400&q=80",
+    ],
     repoUrl: "https://github.com/example/pytasks",
     createdAt: { seconds: Date.now() / 1000, nanoseconds: 0 },
     updatedAt: { seconds: Date.now() / 1000, nanoseconds: 0 },
@@ -86,7 +92,8 @@ const fallbackTestimonials: Testimonial[] = [
 
 const fallbackSettings: Settings = {
   heroTitle: "Python Developer",
-  heroSubtitle: "I build fast, reliable Python backends and data-driven web apps.",
+  heroSubtitle:
+    "I build fast, reliable Python backends and data-driven web apps.",
   primaryCTA: "View selected work",
   socialLinks: {
     github: "https://github.com/placeholder",
@@ -103,7 +110,7 @@ const collectionToSchema = {
 };
 
 async function fetchCollection<T>(
-  collection: "projects" | "testimonials" | "settings"
+  collection: "projects" | "testimonials" | "settings",
 ): Promise<T> {
   const db = getAdminDb();
   if (!db) {
@@ -125,7 +132,10 @@ async function fetchCollection<T>(
       }
       return SettingsSchema.parse(doc.data() ?? {}) as T;
     } catch (error) {
-      console.warn("Failed to load settings from Firestore, falling back to defaults.", error);
+      console.warn(
+        "Failed to load settings from Firestore, falling back to defaults.",
+        error,
+      );
       return fallbackSettings as T;
     }
   }
@@ -143,12 +153,15 @@ async function fetchCollection<T>(
       collectionToSchema[collection as keyof typeof collectionToSchema].parse({
         id: doc.id,
         ...doc.data(),
-      })
+      }),
     );
 
     return data as T;
   } catch (error) {
-    console.warn(`Failed to load ${collection} from Firestore, falling back to defaults.`, error);
+    console.warn(
+      `Failed to load ${collection} from Firestore, falling back to defaults.`,
+      error,
+    );
     switch (collection) {
       case "projects":
         return fallbackProjects as T;
@@ -187,7 +200,9 @@ export const getProjectFilters = cache(async () => {
   const projects = await getProjects();
   const tech = Array.from(new Set(projects.flatMap((p) => p.tech))).sort();
   const tags = Array.from(new Set(projects.flatMap((p) => p.tags))).sort();
-  const years = Array.from(new Set(projects.map((p) => p.year))).sort((a, b) => b - a);
+  const years = Array.from(new Set(projects.map((p) => p.year))).sort(
+    (a, b) => b - a,
+  );
   return { tech, tags, years };
 });
 

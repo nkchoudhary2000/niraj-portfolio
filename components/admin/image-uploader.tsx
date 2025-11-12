@@ -20,7 +20,9 @@ export function ImageUploader({ value, onChange }: Props) {
     const storageRef = ref(storage, `projects/${Date.now()}-${file.name}`);
     const task = uploadBytesResumable(storageRef, file);
     task.on("state_changed", (snapshot) => {
-      setProgress(Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100));
+      setProgress(
+        Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100),
+      );
     });
     await task;
     const url = await getDownloadURL(task.snapshot.ref);
@@ -32,11 +34,16 @@ export function ImageUploader({ value, onChange }: Props) {
     <div className="space-y-3">
       <div className="flex gap-3">
         <input type="file" onChange={handleUpload} />
-        {progress !== null && <p className="text-sm text-slate-500">{progress}%</p>}
+        {progress !== null && (
+          <p className="text-sm text-slate-500">{progress}%</p>
+        )}
       </div>
       <ul className="space-y-1 text-sm">
         {value.map((url) => (
-          <li key={url} className="flex items-center justify-between gap-2 rounded-lg bg-slate-100 px-3 py-1 text-slate-700">
+          <li
+            key={url}
+            className="flex items-center justify-between gap-2 rounded-lg bg-slate-100 px-3 py-1 text-slate-700"
+          >
             <span className="truncate">{url}</span>
             <Button
               type="button"

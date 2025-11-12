@@ -1,5 +1,8 @@
 import * as admin from "firebase-admin";
-import { onDocumentCreated, onDocumentWritten } from "firebase-functions/v2/firestore";
+import {
+  onDocumentCreated,
+  onDocumentWritten,
+} from "firebase-functions/v2/firestore";
 import { defineSecret } from "firebase-functions/params";
 import * as logger from "firebase-functions/logger";
 import fetch from "cross-fetch";
@@ -61,7 +64,7 @@ ${data.message}
         }),
       });
     }
-  }
+  },
 );
 
 export const onWriteProject = onDocumentWritten(
@@ -73,7 +76,7 @@ export const onWriteProject = onDocumentWritten(
     const paths = new Set(["/", "/projects"]);
     if (slug) paths.add(`/projects/${slug}`);
     await revalidate([...paths]);
-  }
+  },
 );
 
 export const onWriteSettings = onDocumentWritten(
@@ -81,5 +84,5 @@ export const onWriteSettings = onDocumentWritten(
   { secrets: [revalidateSecret, revalidateUrl] },
   async () => {
     await revalidate(["/"]);
-  }
+  },
 );

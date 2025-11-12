@@ -18,7 +18,7 @@ export function DialogContent({
       <DialogPrimitive.Content
         className={cn(
           "fixed left-1/2 top-1/2 z-50 w-full max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-slate-200 bg-white p-6 shadow-xl focus:outline-none dark:border-slate-800 dark:bg-slate-900",
-          className
+          className,
         )}
         {...props}
       />
@@ -30,7 +30,12 @@ export function DialogHeader({
   className,
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("space-y-1.5 text-center sm:text-left", className)} {...props} />;
+  return (
+    <div
+      className={cn("space-y-1.5 text-center sm:text-left", className)}
+      {...props}
+    />
+  );
 }
 
 export function DialogTitle({
@@ -39,7 +44,10 @@ export function DialogTitle({
 }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h2
-      className={cn("text-lg font-semibold leading-none tracking-tight", className)}
+      className={cn(
+        "text-lg font-semibold leading-none tracking-tight",
+        className,
+      )}
       {...props}
     />
   );
@@ -50,6 +58,9 @@ export function DialogDescription({
   ...props
 }: React.HTMLAttributes<HTMLParagraphElement>) {
   return (
-    <p className={cn("text-sm text-slate-600 dark:text-slate-300", className)} {...props} />
+    <p
+      className={cn("text-sm text-slate-600 dark:text-slate-300", className)}
+      {...props}
+    />
   );
 }

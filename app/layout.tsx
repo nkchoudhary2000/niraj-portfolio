@@ -22,12 +22,16 @@ const jetBrains = JetBrains_Mono({
 const siteName = "Niraj Choudhary - Python Developer";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  ),
   title: siteName,
-  description: "Python developer building fast, reliable backends and data-driven apps.",
+  description:
+    "Python developer building fast, reliable backends and data-driven apps.",
   openGraph: {
     title: siteName,
-    description: "Python developer building fast, reliable backends and data-driven apps.",
+    description:
+      "Python developer building fast, reliable backends and data-driven apps.",
     type: "website",
     url: "/",
   },
@@ -39,7 +43,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const settings = await getSettings();
   return (
     <html lang="en" className={`${inter.variable} ${jetBrains.variable}`}>

@@ -21,12 +21,14 @@ export default function OgImage() {
         <div style={{ fontSize: 36, maxWidth: "80%" }}>
           Python Developer | FastAPI | Firebase | Next.js
         </div>
-        <div style={{ fontSize: 28 }}>I build fast, reliable Python backends.</div>
+        <div style={{ fontSize: 28 }}>
+          I build fast, reliable Python backends.
+        </div>
       </div>
     ),
     {
       width: 1200,
       height: 630,
-    }
+    },
   );
 }

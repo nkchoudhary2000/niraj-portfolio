@@ -29,7 +29,9 @@ export function Navbar() {
               key={link.href}
               href={link.href}
               className={`transition hover:text-slate-900 dark:hover:text-white ${
-                pathname?.startsWith(link.href) ? "text-indigo-600 dark:text-indigo-400" : ""
+                pathname?.startsWith(link.href)
+                  ? "text-indigo-600 dark:text-indigo-400"
+                  : ""
               }`}
             >
               {link.label}

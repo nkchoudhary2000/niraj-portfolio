@@ -33,6 +33,7 @@ A production-ready portfolio built with Next.js (App Router), Tailwind CSS, shad
 ## Environment variables
 
 `.env.local`
+
 ```
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 REVALIDATE_SECRET=generate-strong-secret
@@ -50,6 +51,7 @@ FIREBASE_PRIVATE_KEY=-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----
 ```
 
 `functions/.env`
+
 ```
 SENDGRID_API_KEY=
 TO_EMAIL=you@example.com
@@ -94,11 +96,13 @@ REVALIDATE_SECRET=the-same-secret
 ## Granting admin claims
 
 Run once with Firebase Admin SDK (Node REPL/script):
+
 ```ts
 import admin from "firebase-admin";
 admin.initializeApp();
 await admin.auth().setCustomUserClaims("<uid>", { admin: true });
 ```
+
 Sign the user out/in to refresh claims.
 
 ## Revalidation wiring

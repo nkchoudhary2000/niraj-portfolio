@@ -22,8 +22,8 @@ export default async function ProjectsPage() {
           Building reliable products with Python.
         </h1>
         <p className="mt-3 text-lg text-slate-600 dark:text-slate-300">
-          Explore live projects, templates, and experiments filtered by stack, tags, and
-          year.
+          Explore live projects, templates, and experiments filtered by stack,
+          tags, and year.
         </p>
       </header>
       <ProjectsClient projects={projects} filterOptions={filterOptions} />

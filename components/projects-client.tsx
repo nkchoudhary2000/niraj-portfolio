@@ -32,7 +32,9 @@ export function ProjectsClient({
         !search ||
         project.title.toLowerCase().includes(search) ||
         project.summary.toLowerCase().includes(search);
-      const yearMatch = filters.year ? project.year.toString() === filters.year : true;
+      const yearMatch = filters.year
+        ? project.year.toString() === filters.year
+        : true;
       const techMatch =
         filters.tech.length === 0 ||
         filters.tech.every((tech) => project.tech.includes(tech));

@@ -10,7 +10,8 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-indigo-600 text-white hover:bg-indigo-500 dark:bg-indigo-500",
+        default:
+          "bg-indigo-600 text-white hover:bg-indigo-500 dark:bg-indigo-500",
         ghost: "bg-transparent hover:bg-indigo-50 dark:hover:bg-indigo-950/60",
         outline:
           "border border-indigo-200 bg-white hover:bg-indigo-50 dark:border-indigo-800 dark:bg-transparent",
@@ -28,7 +29,7 @@ const buttonVariants = cva(
       variant: "default",
       size: "default",
     },
-  }
+  },
 );
 
 export interface ButtonProps
@@ -47,7 +48,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         {...props}
       />
     );
-  }
+  },
 );
 Button.displayName = "Button";
 

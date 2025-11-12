@@ -1,10 +1,15 @@
-import "dotenv/config";
+import { config } from "dotenv";
+import { resolve } from "path";
+
+config({ path: resolve(process.cwd(), ".env.local") });
 import { getAdminDb } from "../lib/firebase-admin";
 
 async function main() {
   const db = getAdminDb();
   if (!db) {
-    throw new Error("Firebase Admin credentials are missing. Check your env variables.");
+    throw new Error(
+      "Firebase Admin credentials are missing. Check your env variables.",
+    );
   }
 
   const projects = [
@@ -83,7 +88,8 @@ async function main() {
 
   const settings = {
     heroTitle: "Python Developer",
-    heroSubtitle: "I build fast, reliable Python backends and data-driven web apps.",
+    heroSubtitle:
+      "I build fast, reliable Python backends and data-driven web apps.",
     primaryCTA: "View selected work",
     socialLinks: {
       github: "https://github.com/placeholder",
@@ -95,14 +101,17 @@ async function main() {
 
   await Promise.all(
     projects.map((project) =>
-      db.collection("projects").doc(project.id).set(project, { merge: true })
-    )
+      db.collection("projects").doc(project.id).set(project, { merge: true }),
+    ),
   );
 
   await Promise.all(
     testimonials.map((testimonial) =>
-      db.collection("testimonials").doc(testimonial.id).set(testimonial, { merge: true })
-    )
+      db
+        .collection("testimonials")
+        .doc(testimonial.id)
+        .set(testimonial, { merge: true }),
+    ),
   );
 
   await db.collection("settings").doc("default").set(settings, { merge: true });

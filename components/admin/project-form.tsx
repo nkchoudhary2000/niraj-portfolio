@@ -29,7 +29,9 @@ const schema = z.object({
   year: z.coerce.number().min(2000),
   repoUrl: z.string().optional(),
   liveUrl: z.string().optional(),
-  demoType: z.union([z.literal(""), z.enum(["embed", "external", "video"])]).optional(),
+  demoType: z
+    .union([z.literal(""), z.enum(["embed", "external", "video"])])
+    .optional(),
   featured: z.boolean().optional(),
   images: z.array(z.string()).default([]),
 });
@@ -75,10 +77,11 @@ export function ProjectForm({ project, onClose }: Props) {
       reset({ images: [] });
     }
   }, [project, reset]);
-  const imageList = useWatch({
-    control,
-    name: "images",
-  }) ?? [];
+  const imageList =
+    useWatch({
+      control,
+      name: "images",
+    }) ?? [];
 
   const onSubmit = async (values: FormValues) => {
     const payload = {
@@ -86,8 +89,14 @@ export function ProjectForm({ project, onClose }: Props) {
       slug: project ? project.slug : values.slug || slugify(values.title),
       summary: values.summary,
       description: values.description,
-      tech: values.tech.split(",").map((item) => item.trim()).filter(Boolean),
-      tags: values.tags.split(",").map((item) => item.trim()).filter(Boolean),
+      tech: values.tech
+        .split(",")
+        .map((item) => item.trim())
+        .filter(Boolean),
+      tags: values.tags
+        .split(",")
+        .map((item) => item.trim())
+        .filter(Boolean),
       year: values.year,
       repoUrl: values.repoUrl,
       liveUrl: values.liveUrl,
@@ -114,12 +123,18 @@ export function ProjectForm({ project, onClose }: Props) {
           placeholder="Slug"
           {...register("slug")}
           onBlur={(event) =>
-            setValue("slug", slugify(event.currentTarget.value || getValues("title")))
+            setValue(
+              "slug",
+              slugify(event.currentTarget.value || getValues("title")),
+            )
           }
         />
       )}
       <Textarea placeholder="Summary" {...register("summary")} />
-      <Textarea placeholder="Description (markdown supported)" {...register("description")} />
+      <Textarea
+        placeholder="Description (markdown supported)"
+        {...register("description")}
+      />
       <Input placeholder="Tech (comma separated)" {...register("tech")} />
       <Input placeholder="Tags (comma separated)" {...register("tags")} />
       <Input type="number" placeholder="Year" {...register("year")} />

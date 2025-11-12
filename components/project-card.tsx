@@ -38,7 +38,10 @@ export function ProjectCard({ project }: ProjectCardProps) {
       <p className="text-slate-600 dark:text-slate-300">{project.summary}</p>
       <div className="flex flex-wrap gap-2">
         {project.tech.map((tech) => (
-          <Badge key={tech} className="bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+          <Badge
+            key={tech}
+            className="bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200"
+          >
             {tech}
           </Badge>
         ))}

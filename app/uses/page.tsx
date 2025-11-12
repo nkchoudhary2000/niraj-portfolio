@@ -5,7 +5,12 @@ const sections = [
   },
   {
     title: "Backend stack",
-    items: ["FastAPI / Django", "Celery + Redis", "PostgreSQL", "Prisma + SQLModel"],
+    items: [
+      "FastAPI / Django",
+      "Celery + Redis",
+      "PostgreSQL",
+      "Prisma + SQLModel",
+    ],
   },
   {
     title: "Cloud & infra",
@@ -24,7 +29,8 @@ export default function UsesPage() {
           Tools I rely on daily.
         </h1>
         <p className="mt-3 text-slate-600 dark:text-slate-300">
-          From editors to observability, here is the tooling powering my workflow.
+          From editors to observability, here is the tooling powering my
+          workflow.
         </p>
       </header>
       <div className="grid gap-6 md:grid-cols-2">

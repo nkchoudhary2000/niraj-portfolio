@@ -21,7 +21,7 @@ export function SheetContent({
         className={cn(
           "fixed top-0 z-50 h-full w-full max-w-sm bg-white p-6 shadow-xl transition-transform dark:bg-slate-950",
           side === "right" ? "right-0" : "left-0",
-          className
+          className,
         )}
         {...props}
       >

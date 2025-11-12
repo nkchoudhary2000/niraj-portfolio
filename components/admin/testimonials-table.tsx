@@ -28,10 +28,15 @@ export function TestimonialsTable() {
   });
 
   useEffect(() => {
-    const q = query(collection(db, "testimonials"), orderBy("createdAt", "desc"));
+    const q = query(
+      collection(db, "testimonials"),
+      orderBy("createdAt", "desc"),
+    );
     const unsub = onSnapshot(q, (snapshot) => {
       setTestimonials(
-        snapshot.docs.map((docSnap) => ({ id: docSnap.id, ...docSnap.data() } as Testimonial))
+        snapshot.docs.map(
+          (docSnap) => ({ id: docSnap.id, ...docSnap.data() }) as Testimonial,
+        ),
       );
     });
     return () => unsub();
@@ -48,7 +53,7 @@ export function TestimonialsTable() {
         quote: form.quote,
         createdAt: new Date(),
       },
-      { merge: true }
+      { merge: true },
     );
     setForm({ id: "", name: "", role: "", company: "", quote: "" });
   };
@@ -85,12 +90,16 @@ export function TestimonialsTable() {
           <Input
             placeholder="Company"
             value={form.company}
-            onChange={(event) => setForm({ ...form, company: event.target.value })}
+            onChange={(event) =>
+              setForm({ ...form, company: event.target.value })
+            }
           />
           <Textarea
             placeholder="Quote"
             value={form.quote}
-            onChange={(event) => setForm({ ...form, quote: event.target.value })}
+            onChange={(event) =>
+              setForm({ ...form, quote: event.target.value })
+            }
           />
         </div>
         <Button className="mt-4" onClick={saveTestimonial}>
@@ -113,7 +122,11 @@ export function TestimonialsTable() {
                 <td className="px-4 py-3">{testimonial.quote}</td>
                 <td className="px-4 py-3">
                   <div className="flex gap-2">
-                    <Button size="sm" variant="secondary" onClick={() => editTestimonial(testimonial)}>
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      onClick={() => editTestimonial(testimonial)}
+                    >
                       Edit
                     </Button>
                     <Button

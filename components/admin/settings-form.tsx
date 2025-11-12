@@ -10,7 +10,8 @@ import { Button } from "@/components/ui/button";
 
 const defaultSettings: Settings = {
   heroTitle: "Python Developer",
-  heroSubtitle: "I build fast, reliable Python backends and data-driven web apps.",
+  heroSubtitle:
+    "I build fast, reliable Python backends and data-driven web apps.",
   primaryCTA: "View selected work",
   socialLinks: {
     github: "https://github.com",
@@ -50,17 +51,23 @@ export function SettingsForm() {
       <Input
         placeholder="Hero title"
         value={settings.heroTitle}
-        onChange={(event) => setSettings({ ...settings, heroTitle: event.target.value })}
+        onChange={(event) =>
+          setSettings({ ...settings, heroTitle: event.target.value })
+        }
       />
       <Textarea
         placeholder="Hero subtitle"
         value={settings.heroSubtitle}
-        onChange={(event) => setSettings({ ...settings, heroSubtitle: event.target.value })}
+        onChange={(event) =>
+          setSettings({ ...settings, heroSubtitle: event.target.value })
+        }
       />
       <Input
         placeholder="Primary CTA"
         value={settings.primaryCTA}
-        onChange={(event) => setSettings({ ...settings, primaryCTA: event.target.value })}
+        onChange={(event) =>
+          setSettings({ ...settings, primaryCTA: event.target.value })
+        }
       />
       <Input
         placeholder="GitHub"
@@ -68,7 +75,10 @@ export function SettingsForm() {
         onChange={(event) =>
           setSettings({
             ...settings,
-            socialLinks: { ...settings.socialLinks, github: event.target.value },
+            socialLinks: {
+              ...settings.socialLinks,
+              github: event.target.value,
+            },
           })
         }
       />
@@ -78,7 +88,10 @@ export function SettingsForm() {
         onChange={(event) =>
           setSettings({
             ...settings,
-            socialLinks: { ...settings.socialLinks, linkedin: event.target.value },
+            socialLinks: {
+              ...settings.socialLinks,
+              linkedin: event.target.value,
+            },
           })
         }
       />
@@ -88,14 +101,19 @@ export function SettingsForm() {
         onChange={(event) =>
           setSettings({
             ...settings,
-            socialLinks: { ...settings.socialLinks, twitter: event.target.value },
+            socialLinks: {
+              ...settings.socialLinks,
+              twitter: event.target.value,
+            },
           })
         }
       />
       <Input
         placeholder="OG Image"
         value={settings.ogImage ?? ""}
-        onChange={(event) => setSettings({ ...settings, ogImage: event.target.value })}
+        onChange={(event) =>
+          setSettings({ ...settings, ogImage: event.target.value })
+        }
       />
       <Button onClick={save}>Save settings</Button>
     </section>

@@ -67,7 +67,11 @@ export function ContactForm() {
         <label className="text-sm font-medium text-slate-600 dark:text-slate-300">
           Email
         </label>
-        <Input type="email" placeholder="you@example.com" {...register("email")} />
+        <Input
+          type="email"
+          placeholder="you@example.com"
+          {...register("email")}
+        />
         {errors.email && (
           <p className="mt-1 text-sm text-red-500">{errors.email.message}</p>
         )}
@@ -76,7 +80,10 @@ export function ContactForm() {
         <label className="text-sm font-medium text-slate-600 dark:text-slate-300">
           Message
         </label>
-        <Textarea placeholder="Tell me about the project..." {...register("message")} />
+        <Textarea
+          placeholder="Tell me about the project..."
+          {...register("message")}
+        />
         {errors.message && (
           <p className="mt-1 text-sm text-red-500">{errors.message.message}</p>
         )}
@@ -85,7 +92,9 @@ export function ContactForm() {
         {isSubmitting ? "Sending..." : "Send message"}
       </Button>
       {status === "success" && (
-        <p className="text-sm text-green-600">Message received. I will respond shortly.</p>
+        <p className="text-sm text-green-600">
+          Message received. I will respond shortly.
+        </p>
       )}
       {status === "error" && (
         <p className="text-sm text-red-500">

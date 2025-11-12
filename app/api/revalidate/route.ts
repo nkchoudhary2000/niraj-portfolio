@@ -31,7 +31,11 @@ async function revalidate(request: NextRequest, providedPaths: string[] = []) {
     return NextResponse.json({ message: "Invalid secret" }, { status: 401 });
   }
 
-  const paths = providedPaths.length ? providedPaths : body.paths.length ? body.paths : searchPaths;
+  const paths = providedPaths.length
+    ? providedPaths
+    : body.paths.length
+      ? body.paths
+      : searchPaths;
   if (!paths.length) {
     return NextResponse.json({ message: "No paths provided" }, { status: 400 });
   }

@@ -25,7 +25,9 @@ export function ProjectsTable() {
   useEffect(() => {
     const q = query(collection(db, "projects"), orderBy("year", "desc"));
     const unsub = onSnapshot(q, (snapshot) => {
-      const docs = snapshot.docs.map((docSnap) => ({ id: docSnap.id, ...docSnap.data() } as Project));
+      const docs = snapshot.docs.map(
+        (docSnap) => ({ id: docSnap.id, ...docSnap.data() }) as Project,
+      );
       setProjects(docs);
     });
     return () => unsub();

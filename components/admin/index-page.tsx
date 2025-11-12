@@ -45,7 +45,8 @@ export function AdminIndexPage() {
           : "adminSession=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
       } else {
         setIsAdmin(false);
-        document.cookie = "adminSession=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+        document.cookie =
+          "adminSession=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
       }
       setLoading(false);
     });
@@ -84,7 +85,9 @@ export function AdminIndexPage() {
     return (
       <div className="space-y-4 rounded-3xl border border-rose-200 bg-rose-50 p-10 text-center text-rose-900 dark:border-rose-800 dark:bg-rose-950/40">
         <p className="text-lg font-semibold">Not authorized</p>
-        <p className="text-sm">Ask the site owner to grant you an admin claim.</p>
+        <p className="text-sm">
+          Ask the site owner to grant you an admin claim.
+        </p>
         <Button variant="ghost" onClick={signOutUser}>
           Sign out
         </Button>
